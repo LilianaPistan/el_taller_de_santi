@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================
+    /* ================================
        PALETA AZUL MARINO PROFUNDO + LUCES VIOLETAS NEÓN
-    ========================================================= */
+    ============================ */
     :root {
       --bg-deep: #060B1E;
       --bg-navy: #0B1430;
@@ -561,9 +561,9 @@
       color: #E0AAFF;
     }
 
-    /* =========================================================
+    /* ===============================
        LAYOUT PRINCIPAL (2 COLUMNAS)
-    ========================================================= */
+    =============================== */
     .main-grid {
       width: 100%;
       max-width: 1160px;
@@ -821,9 +821,9 @@
       animation: antennaPulse 1.4s ease-in-out infinite;
     }
 
-    /* =========================================================
+    /* =============================
        PANEL DERECHO: FUNCIÓN (NIVEL 7), TARJETAS Y CONTROLES
-    ========================================================= */
+    ================================= */
     .editor-header {
       display: flex;
       align-items: center;
@@ -1086,9 +1086,9 @@
       border-color: var(--violet-soft);
     }
 
-    /* =========================================================
+    /* ===========================
        MODALES (VICTORIA + CÁPSULA ANIMADA + CUADERNO DE PODERES)
-    ========================================================= */
+    ========================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1363,10 +1363,10 @@
       pointer-events: none;
       animation: confettiFall 1.35s ease-out forwards;
     }
-
-    /* =========================================================
+    
+    /* ===========================
        ANIMACIONES KEYFRAMES
-    ========================================================= */
+    ============================= */
     @keyframes gridDrift {
       from { transform: translate(0, 0); }
       to { transform: translate(38px, 38px); }
@@ -1469,8 +1469,8 @@
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
       100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
     }
-
-    /* =========================================================
+    
+    /* ==========================
        RESPONSIVE
     ========================================================= */
     @media (max-width: 880px) {
@@ -1592,7 +1592,7 @@
       filter: brightness(1.12);
     }
 
-    /* ---------- Footer de autoría ---------- */
+    /* ------ Footer ------- */
     .site-footer {
       width: 100%;
       max-width: 1160px;
@@ -1815,9 +1815,9 @@
   </div>
 
   <script>
-    /* =========================================================
+    /* ===========================
        1. PARTÍCULAS AMBIENTALES VIOLETAS Y CIAN
-    ========================================================= */
+    =========================== */
     function initParticles() {
       const layer = document.getElementById("particlesLayer");
       const colors = ["#C084FC", "#9D4EDD", "#38BDF8", "#00F5D4", "#E0AAFF"];
@@ -1836,9 +1836,9 @@
       }
     }
 
-    /* =========================================================
+    /* ============
        2. MOTOR DE SONIDO (WEB AUDIO API) Y VOZ (WEB SPEECH API)
-    ========================================================= */
+    =========================== */
     const SoundFX = {
       ctx: null,
       enabled: true,
@@ -1939,7 +1939,7 @@
       bipTimer: null,
       typeTimer: null,
 
-      /* Priorizar voces dulces/naturales y evitar voces masculinas graves */
+      /* Priorizar voces dulces/naturales */
       PREFERRED_NAMES: [
         "google español", "natural", "elena", "dalia", "paloma",
         "paulina", "mónica", "monica", "helena", "sofía", "sofia",
@@ -2155,9 +2155,9 @@
       VoiceFX.loadVoices();
     }
 
-    /* =========================================================
+    /* ===================================
        3. CATÁLOGO DE CONCEPTOS Y CÁPSULAS ANIMADAS
-    ========================================================= */
+    ===================================== */
     const CONCEPTS = {
       secuencia: {
         title: "Secuencia",
@@ -2247,9 +2247,9 @@
       }
     };
 
-    /* =========================================================
+    /* ================================
        4. LOS 9 NIVELES VERIFICADOS (3 BÁSICOS, 3 INTERMEDIOS, 3 AVANZADOS)
-    ========================================================= */
+    =================================== */
     const LEVELS = [
       // --- BÁSICO (1-3) ---
       {
@@ -2440,20 +2440,18 @@
       { dr: -1, dc: 0 }  // 3: Arriba
     ];
 
-    /* =========================================================
+    /* =========================================
        5. ESTADO GLOBAL Y PERSISTENCIA
-    ========================================================= */
-    /* =========================================================
+    ======================================= */
+    /* =========================================
        VIDEO EXPLICATIVO FINAL (Nivel 9 y Cuaderno de Poderes)
-       Pegá acá el link de YouTube (normal, youtu.be o /embed/) o la ruta de tu .mp4.
-       Ejemplos:
          const FINAL_VIDEO_URL = "https://www.youtube.com/watch?v=TU_ID";
          const FINAL_VIDEO_URL = "videos/explicacion-final.mp4";
     ========================================================= */
     const FINAL_VIDEO_URL = "";
-    const VIDEO_COLLABORATOR = ""; // Opcional: poné acá el nombre de tu compañera (ej. "Sofía Pérez")
+    const VIDEO_COLLABORATOR = "";
 
-    /* VIDEOS OPCIONALES POR CONCEPTO (si más adelante querés sumar uno por bloque) */
+    /* VIDEOS OPCIONALES POR CONCEPTO (si más adelante sumo uno por bloque) */
     const VIDEO_URLS = {
       // secuencia: "https://www.youtube.com/watch?v=XXXXXXXXXXX",
       // bucles: "videos/bucles.mp4",
@@ -2543,9 +2541,9 @@
       return ids.every(id => state.completedLevels.includes(id));
     }
 
-    /* =========================================================
+    /* =========================
        6. GENERADORES SVG (SANTI ANIMADO, CHARCO, CAJA, META)
-    ========================================================= */
+    ============================================== */
     function renderSantiSVG(mood = "idle", dir = 0, antennaLit = false, showDirArrow = true) {
       const hasHat = hasCompletedTier("basico");
       const hasVisor = hasCompletedTier("intermedio");
@@ -2670,9 +2668,9 @@
       `;
     }
 
-    /* =========================================================
+    /* ====================================
        7. RENDERIZADO DE UI
-    ========================================================= */
+    ===================================== */
     const elLevelsStrip = document.getElementById("levelsStrip");
     const elBoardGrid = document.getElementById("boardGrid");
     const elSantiActor = document.getElementById("santiActor");
@@ -2879,9 +2877,9 @@
       });
     }
 
-    /* =========================================================
+    /* ==============================
        8. CARGA DE NIVEL Y EJECUCIÓN PASO A PASO
-    ========================================================= */
+    ============================== */
     function loadLevel(idx, speakIntro = false) {
       VoiceFX.stop();
       state.runToken++;
@@ -3062,9 +3060,9 @@
       document.getElementById("btnHint").disabled = false;
     }
 
-    /* =========================================================
+    /* ================================
        9. VICTORIA, CÁPSULA ANIMADA Y CUADERNO DE PODERES
-    ========================================================= */
+    ================================== */
     function handleWin(lvl) {
       SoundFX.win();
       state.santi.mood = "win";
@@ -3103,7 +3101,7 @@
         promo.classList.remove("show");
       }
 
-      // Cápsula animada + Video Final al terminar el Nivel 9 (o video por concepto si existe)
+      // Cápsula animada + Video Final al terminar el Nivel 9
       currentConceptKey = lvl.conceptKey;
       currentWinIsFinal = (lvl.id === LEVELS.length);
       const tabVideoBtn = document.getElementById("tabVideo");
@@ -3263,7 +3261,7 @@
         const collabText = VIDEO_COLLABORATOR.trim() ? ` Explicado por ${VIDEO_COLLABORATOR.trim()}.` : "";
         desc.textContent = `Repasá qué hiciste en los bloques Básico, Intermedio y Avanzado y cómo se usa en programación real.${collabText}`;
       } else {
-        desc.textContent = "Acá se podrá ver en cualquier momento el video final explicando qué se aprendió en cada etapa del taller (se activa al pegar el link en FINAL_VIDEO_URL).";
+        desc.textContent = "Acá se podrá ver en cualquier momento el video final explicando qué se aprendió en cada etapa del taller.";
       }
       section.appendChild(desc);
 
@@ -3293,9 +3291,9 @@
       }
     }
 
-    /* =========================================================
+    /* =============================
        10. EVENTOS E INICIALIZACIÓN
-    ========================================================= */
+    ==================================== */
     document.getElementById("btnStartGame").addEventListener("click", () => {
       SoundFX.win();
       document.getElementById("welcomeOverlay").classList.add("hidden");
@@ -3486,7 +3484,7 @@
       }
       loadLevel(startIdx, false);
 
-      // Revisar si el dispositivo tiene voz en español (las voces a veces cargan tarde)
+      // Revisar si el dispositivo tiene voz en español (las voces a veces se cargan tarde)
       setTimeout(() => { VoiceFX.voiceCheckDone = true; VoiceFX.loadVoices(); VoiceFX.updateVoiceWarning(); }, 1800);
       setupDialogs();
     };
